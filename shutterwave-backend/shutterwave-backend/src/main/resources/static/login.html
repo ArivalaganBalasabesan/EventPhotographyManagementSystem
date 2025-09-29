@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ShutterWave</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400&display=swap" rel="stylesheet">
+    <link href="/assets/css/styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-gray-800 text-white font-inter min-h-screen flex items-center animate-fade-in bokeh-bg">
+<div class="container mx-auto p-6 max-w-md bg-white bg-opacity-10 backdrop-blur-lg rounded-lg shadow-lg">
+    <h1 class="text-3xl font-poppins font-bold mb-6 text-center">Login</h1>
+    <form id="login-form" class="space-y-4">
+        <div>
+            <label for="username" class="block text-sm">Username</label>
+            <input id="username" type="text" class="form-input" required>
+        </div>
+        <div>
+            <label for="password" class="block text-sm">Password</label>
+            <input id="password" type="password" class="form-input" required>
+        </div>
+        <div>
+            <label for="role" class="block text-sm">Role</label>
+            <select id="role" class="form-input">
+                <option value="photographer">Photographer</option>
+                <option value="admin">Administrator</option>
+            </select>
+        </div>
+        <button type="submit" class="form-button lens-flare" onclick="playShutterSound()">Login</button>
+    </form>
+</div>
+<audio id="shutter-sound" src="/assets/audio/shutter.mp3"></audio>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" id="theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App - ShutterWave</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400&display=swap" rel="stylesheet">
+    <link href="/assets/css/styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white font-inter min-h-screen animate-fade-in bokeh-bg">
+<div class="flex min-h-screen">
+    <aside class="w-64 bg-blue-900 text-white p-4 hidden md:block">
+        <img src="/assets/img/logo.svg" alt="Logo" class="h-12 mb-4 mx-auto animate-pulse">
+        <nav class="space-y-2">
+            <button onclick="switchSection('dashboard')" class="nav-button lens-flare">Dashboard</button>
+            <button onclick="switchSection('shoots')" class="nav-button lens-flare">Shoots</button>
+            <button onclick="switchSection('equipment')" class="nav-button lens-flare">Equipment</button>
+            <button onclick="switchSection('photos')" class="nav-button hidden admin-only lens-flare">Photos</button>
+            <button onclick="switchSection('upload')" class="nav-button hidden photographer-only lens-flare">Upload Photos</button>
+            <button onclick="switchSection('rules')" class="nav-button hidden admin-only lens-flare">System Rules</button>
+        </nav>
+    </aside>
+    <div class="flex-1 p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-poppins font-bold" id="app-title"></h1>
+            <button onclick="toggleTheme()" class="bg-gray-300 dark:bg-gray-700 p-2 rounded-full hover:bg-gray-400 dark:hover:bg-gray-600 lens-flare">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                </svg>
+            </button>
+        </div>
+        <div class="md:hidden mb-4">
+            <button onclick="toggleSidebar()" class="bg-blue-500 text-white p-2 rounded lens-flare">Menu</button>
+        </div>
+        <div id="app-content" class="space-y-6"></div>
+    </div>
+</div>
+<div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div id="modal-content" class="bg-white dark:bg-gray-800 p-6 rounded-lg max-w-md w-full"></div>
+</div>
+<div id="loading" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="shutter-spinner"></div>
+</div>
+<audio id="shutter-sound" src="/assets/audio/shutter.mp3"></audio>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vendors • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Vendor cards styling */
+        #list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        #list article {
+            background-color: var(--color-light-blue);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--color-medium-blue);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        #list article:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.15);
+        }
+
+        #list article header {
+            color: var(--color-dark-blue);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #list article header small {
+            color: var(--color-text);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        #list article p {
+            margin: 0.75rem 0;
+            color: var(--color-text);
+            line-height: 1.5;
+            min-height: 3rem;
+        }
+
+        #list article footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-medium-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Checkbox styling */
+        label {
+            display: inline-flex;
+            gap: 0.5rem;
+            align-items: center;
+            font-weight: 500;
+            color: var(--color-dark-blue);
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--color-medium-blue);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        input[type="checkbox"]:checked {
+            background-color: var(--color-accent-blue);
+            border-color: var(--color-accent-blue);
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Availability status */
+        .availability-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .unavailable {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+
+        /* Action buttons */
+        .vendor-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .vendor-actions button {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .vendor-actions button:hover {
+            background-color: var(--color-accent-blue);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            main.container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            #list {
+                grid-template-columns: 1fr;
+            }
+
+            #list article {
+                padding: 1rem;
+            }
+
+            .vendor-actions {
+                flex-direction: column;
+            }
+
+            .vendor-actions button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/vendors.html" aria-current="page">Vendors</a></li>
+            <li><a href="/equipment.html">Equipment</a></li>
+            <li><a href="/shoots.html">Shoots</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?q=80&w=1600&auto=format&fit=crop" alt="Vendors" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:8px 0">
+
+    <h2>Vendor Management</h2>
+
+    <div class="vendor-actions">
+        <button onclick="addVendor()">➕ Add New Vendor</button>
+        <button onclick="filterAvailable()">✅ Show Available Only</button>
+        <button onclick="load()">🔄 Refresh List</button>
+    </div>
+
+    <section id="list">
+        <!-- Vendors will be populated by JavaScript -->
+    </section>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Support</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Vendors page loaded");
+
+    // Toast notification function
+    function toast(message, type = 'success') {
+        const toastEl = document.createElement('div');
+        toastEl.className = `toast ${type}`;
+        toastEl.textContent = message;
+        document.body.appendChild(toastEl);
+
+        setTimeout(() => {
+            toastEl.remove();
+        }, 3000);
+    }
+
+    // Sample function to simulate the JavaScript behavior
+    async function load() {
+        // In a real implementation, this would fetch data from an API
+        const data = [
+            {
+                id: 'VEN001',
+                name: 'Lighting Solutions Inc.',
+                contactInfo: 'contact@lightingsolutions.com | (555) 123-4567',
+                availability: true
+            },
+            {
+                id: 'VEN002',
+                name: 'Pro Audio Rentals',
+                contactInfo: 'sales@proaudio.com | (555) 234-5678',
+                availability: true
+            },
+            {
+                id: 'VEN003',
+                name: 'Backdrop Studios',
+                contactInfo: 'info@backdropstudios.com | (555) 345-6789',
+                availability: false
+            },
+            {
+                id: 'VEN004',
+                name: 'Camera Gear Pro',
+                contactInfo: 'rentals@cameragearpro.com | (555) 456-7890',
+                availability: true
+            },
+            {
+                id: 'VEN005',
+                name: 'Event Power Systems',
+                contactInfo: 'power@eventsystems.com | (555) 567-8901',
+                availability: false
+            }
+        ];
+
+        const listContainer = document.getElementById('list');
+        listContainer.innerHTML = data.map(v => `
+                <article>
+                    <header>
+                        ${v.name}
+                        <small>#${v.id}</small>
+                    </header>
+                    <p>${v.contactInfo ?? 'No contact information available'}</p>
+                    <footer>
+                        <label>
+                            <input type="checkbox" data-id="${v.id}" ${v.availability ? 'checked' : ''}>
+                            Available for bookings
+                        </label>
+                        <span class="availability-status ${v.availability ? 'available' : 'unavailable'}">
+                            ${v.availability ? '✅ Available' : '❌ Unavailable'}
+                        </span>
+                    </footer>
+                </article>
+            `).join('');
+
+        // Add event listeners for availability changes
+        listContainer.onchange = async (e) => {
+            const id = e.target.dataset.id;
+            if (!id) return;
+
+            // In a real implementation, this would call the API
+            console.log('Updating availability for vendor:', id, 'to:', e.target.checked);
+            await new Promise(resolve => setTimeout(resolve, 500)); // Simulate API call
+
+            // Update the status badge
+            const statusElement = e.target.closest('article').querySelector('.availability-status');
+            if (e.target.checked) {
+                statusElement.textContent = '✅ Available';
+                statusElement.className = 'availability-status available';
+            } else {
+                statusElement.textContent = '❌ Unavailable';
+                statusElement.className = 'availability-status unavailable';
+            }
+
+            toast('Vendor availability updated successfully', 'success');
+        };
+    }
+
+    // Action button functions
+    function addVendor() {
+        toast('Add vendor feature would open a form here', 'success');
+        // In a real implementation, this would open a modal or navigate to a form
+    }
+
+    function filterAvailable() {
+        toast('Filtering to show available vendors only', 'success');
+        // In a real implementation, this would filter the displayed vendors
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>

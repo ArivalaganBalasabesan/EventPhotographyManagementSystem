@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Admin · Bookings</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { margin-bottom: 16px; }
+    .table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    .table th, .table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    .table th { background: #f0f0f0; }
+    .actions { display: flex; gap: 8px; }
+    .pagination { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+    .btn { padding: 6px 12px; border: none; cursor: pointer; }
+    .btn-cancel { background: #d9534f; color: white; }
+    .btn-reschedule { background: #0275d8; color: white; text-decoration: none; padding: 6px 12px; display: inline-block; }
+    .flash { padding:10px; margin-bottom:10px; border:1px solid transparent; }
+    .flash.success { background:#e7f7ed; border-color:#b4e2c5; }
+    .flash.error { background:#fde4e1; border-color:#f5b5ac; }
+  </style>
+</head>
+<body>
+<h2>Bookings Management</h2>
+
+<div th:if="${successMessage}" class="flash success" th:text="${successMessage}"></div>
+<div th:if="${errorMessage}" class="flash error" th:text="${errorMessage}"></div>
+
+<div style="margin-bottom:12px;">
+  Sort:
+  <a th:href="@{|/admin/bookings?page=0&size=${pageSize}&sort=createdAt&dir=${reverseDir}|}">Created</a> ·
+  <a th:href="@{|/admin/bookings?page=0&size=${pageSize}&sort=startDateTime&dir=${reverseDir}|}">Start</a> ·
+  <a th:href="@{|/admin/bookings?page=0&size=${pageSize}&sort=endDateTime&dir=${reverseDir}|}">End</a> ·
+  <a th:href="@{|/admin/bookings?page=0&size=${pageSize}&sort=status&dir=${reverseDir}|}">Status</a>
+</div>
+
+<table class="table">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Client</th>
+    <th>Email</th>
+    <th>Type</th>
+    <th>Location</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Status</th>
+    <th>Created</th>
+    <th style="width:160px;">Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="b : ${bookings.content}">
+    <td><a th:href="@{|/admin/bookings/${b.id}|}" th:text="${b.id}">1</a></td>
+    <td th:text="${b.clientName}">Jane</td>
+    <td th:text="${b.clientEmail}">jane@example.com</td>
+    <td th:text="${b.eventType}">Wedding</td>
+    <td th:text="${b.location}">Colombo</td>
+    <td th:text="${#temporals.format(b.startDateTime, 'yyyy-MM-dd HH:mm')}">2025-10-02 12:00</td>
+    <td th:text="${#temporals.format(b.endDateTime, 'yyyy-MM-dd HH:mm')}">2025-10-02 13:00</td>
+    <td th:text="${b.status}">Booked</td>
+    <td th:text="${#temporals.format(b.createdAt, 'yyyy-MM-dd HH:mm')}">2025-09-20 09:30</td>
+    <td class="actions">
+      <!-- Cancel (admin POST) -->
+      <form th:action="@{|/admin/bookings/cancel/${b.id}|}" method="post" th:if="${b.status != 'Cancelled'}">
+        <input type="hidden" name="page" th:value="${currentPage}"/>
+        <input type="hidden" name="size" th:value="${pageSize}"/>
+        <input type="hidden" name="sort" th:value="${sort}"/>
+        <input type="hidden" name="dir"  th:value="${dir}"/>
+        <!-- CSRF: include ONLY if available -->
+        <input type="hidden"
+               th:if="${_csrf != null}"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}"/>
+        <button type="submit" class="btn btn-cancel">Cancel</button>
+      </form>
+
+      <!-- Reschedule (admin GET -> form page) -->
+      <a th:href="@{|/admin/bookings/${b.id}/reschedule?page=${currentPage}&size=${pageSize}&sort=${sort}&dir=${dir}|}"
+         class="btn btn-reschedule">Reschedule</a>
+    </td>
+  </tr>
+
+  <tr th:if="${#lists.isEmpty(bookings.content)}">
+    <td colspan="10" style="text-align:center;">No bookings found.</td>
+  </tr>
+  </tbody>
+</table>
+
+<div class="pagination" th:if="${bookings.totalPages > 1}">
+  <a th:if="${!bookings.first}" th:href="@{|/admin/bookings?page=${currentPage - 1}&size=${pageSize}&sort=${sort}&dir=${dir}|}">« Prev</a>
+  <span>Page <span th:text="${bookings.number + 1}">1</span> of <span th:text="${bookings.totalPages}">1</span></span>
+  <a th:if="${!bookings.last}" th:href="@{|/admin/bookings?page=${currentPage + 1}&size=${pageSize}&sort=${sort}&dir=${dir}|}">Next »</a>
+</div>
+</body>
+</html>

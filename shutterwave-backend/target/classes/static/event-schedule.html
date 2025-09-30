@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Event Scheduling • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        h3 {
+            color: var(--color-dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: var(--color-dark-blue);
+        }
+
+        th {
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--color-light-blue);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--color-medium-blue);
+        }
+
+        tr:hover {
+            background-color: #d9ebff;
+        }
+
+        /* Form styling */
+        form {
+            background-color: var(--color-light-blue);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--color-medium-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--color-dark-blue);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-medium-blue);
+            border-radius: 6px;
+            margin-top: 0.25rem;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--color-accent-blue);
+            box-shadow: 0 0 0 2px rgba(77, 166, 255, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Button styling */
+        button {
+            background-color: var(--color-accent-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background-color: var(--color-dark-blue);
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #checkBtn {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+        }
+
+        #checkBtn:hover {
+            background-color: var(--color-accent-blue);
+            color: white;
+        }
+
+        /* Availability message styling */
+        #availabilityMsg {
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .available {
+            background-color: #e6ffe6;
+            color: #006600;
+            border: 1px solid #99cc99;
+        }
+
+        .conflict {
+            background-color: #ffe6e6;
+            color: #cc0000;
+            border: 1px solid #ff9999;
+        }
+
+        .neutral {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+            border: 1px solid var(--color-medium-blue);
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            main.container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            form {
+                padding: 1rem;
+            }
+
+            button {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/bookings.html">Bookings</a></li>
+            <li><a href="/shoots.html">Shoots</a></li>
+            <li><a href="/event-schedule.html" aria-current="page">Schedule</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600&auto=format&fit=crop" alt="Schedule" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:8px 0">
+
+    <h2>Event Scheduling</h2>
+
+    <section style="max-width:720px">
+        <form id="scheduleForm">
+            <label>Date
+                <input type="date" name="date" required>
+            </label>
+            <label>Time
+                <input type="time" name="time" required>
+            </label>
+            <label>Location
+                <input type="text" name="location" required placeholder="Enter event location">
+            </label>
+            <label>Photographer ID
+                <input type="text" name="photographerId" required placeholder="Enter photographer ID">
+            </label>
+            <label>Details
+                <textarea name="details" rows="3" placeholder="Event details, special requirements, etc."></textarea>
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="checkBtn">Check Availability</button>
+                <button type="submit">Schedule Event</button>
+            </div>
+        </form>
+        <p id="availabilityMsg" class="neutral">Check availability before scheduling</p>
+    </section>
+
+    <section style="margin-top:24px">
+        <h3>Upcoming Shoots</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Photographer</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody id="rows">
+            <!-- Sample data - would be populated by JavaScript -->
+            <tr>
+                <td>SH001</td>
+                <td>2023-11-15</td>
+                <td>Central Park</td>
+                <td>PH001</td>
+                <td>Confirmed</td>
+            </tr>
+            <tr>
+                <td>SH002</td>
+                <td>2023-11-18</td>
+                <td>Downtown Studio</td>
+                <td>PH002</td>
+                <td>Scheduled</td>
+            </tr>
+            <tr>
+                <td>SH003</td>
+                <td>2023-11-22</td>
+                <td>Beach Resort</td>
+                <td>PH003</td>
+                <td>Pending</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Us</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Event Scheduling page loaded");
+
+    // Toast notification function
+    function toast(message, type = 'success') {
+        const toastEl = document.createElement('div');
+        toastEl.className = `toast ${type}`;
+        toastEl.textContent = message;
+        document.body.appendChild(toastEl);
+
+        setTimeout(() => {
+            toastEl.remove();
+        }, 3000);
+    }
+
+    // Sample function to simulate the JavaScript behavior
+    async function renderList() {
+        // In a real implementation, this would fetch data from an API
+        const data = [
+            { id: 'SH001', eventDate: '2023-11-15', location: 'Central Park', photographerId: 'PH001', status: 'Confirmed' },
+            { id: 'SH002', eventDate: '2023-11-18', location: 'Downtown Studio', photographerId: 'PH002', status: 'Scheduled' },
+            { id: 'SH003', eventDate: '2023-11-22', location: 'Beach Resort', photographerId: 'PH003', status: 'Pending' }
+        ];
+
+        const rowsContainer = document.getElementById('rows');
+        rowsContainer.innerHTML = data.map(s => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.eventDate ?? '-'}</td>
+                    <td>${s.location ?? '-'}</td>
+                    <td>${s.photographerId ?? '-'}</td>
+                    <td>${s.status ?? '-'}</td>
+                </tr>
+            `).join(''));
+    }
+
+    // Availability check handler
+    document.getElementById('checkBtn').onclick = async () => {
+        const f = new FormData(document.getElementById('scheduleForm'));
+        const date = f.get('date');
+        const location = f.get('location');
+
+        if (!date || !location) {
+            document.getElementById('availabilityMsg').textContent = 'Please fill in date and location first';
+            document.getElementById('availabilityMsg').className = 'conflict';
+            return;
+        }
+
+        // Simulate API call
+        try {
+            // In a real implementation, this would call the actual API
+            const available = Math.random() > 0.3; // Random availability for demo
+            const conflicts = available ? 0 : Math.floor(Math.random() * 3) + 1;
+
+            const msg = available ?
+                `Available ✔ (${conflicts} potential conflicts resolved)` :
+                `Conflict detected ✖ (${conflicts} scheduling conflicts)`;
+
+            const availabilityMsg = document.getElementById('availabilityMsg');
+            availabilityMsg.textContent = msg;
+            availabilityMsg.className = available ? 'available' : 'conflict';
+
+        } catch (e) {
+            document.getElementById('availabilityMsg').textContent = 'Availability check failed';
+            document.getElementById('availabilityMsg').className = 'conflict';
+        }
+    };
+
+    // Form submission handler
+    document.getElementById('scheduleForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const date = f.get('date');
+        const time = f.get('time');
+
+        if (!date || !time) {
+            toast('Please fill in all required fields', 'error');
+            return;
+        }
+
+        const payload = {
+            location: f.get('location'),
+            photographerId: f.get('photographerId'),
+            details: f.get('details'),
+            eventDate: `${date}T${time}:00`
+        };
+
+        try {
+            // In a real implementation, this would call the actual API
+            console.log('Scheduling event:', payload);
+            toast('Event scheduled successfully!', 'success');
+            e.target.reset();
+            document.getElementById('availabilityMsg').textContent = 'Check availability before scheduling';
+            document.getElementById('availabilityMsg').className = 'neutral';
+            renderList();
+        } catch (e2) {
+            toast('Scheduling failed. Please try again.', 'error');
+        }
+    };
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', renderList);
+</script>
+</body>
+</html>

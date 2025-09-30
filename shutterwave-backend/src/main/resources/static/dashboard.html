@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        h3 {
+            color: var(--color-dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Card styling */
+        #cards article {
+            background: linear-gradient(135deg, var(--color-light-blue) 0%, #ffffff 100%);
+            border: 1px solid var(--color-medium-blue);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+        }
+
+        #cards article:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0, 102, 204, 0.15);
+        }
+
+        #cards article header {
+            color: var(--color-dark-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        #cards article p {
+            color: var(--color-accent-blue);
+            margin: 1rem 0;
+        }
+
+        #cards article footer a {
+            background-color: var(--color-accent-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        #cards article footer a:hover {
+            background-color: var(--color-dark-blue);
+        }
+
+        /* Quick actions styling */
+        aside {
+            background-color: var(--color-light-blue);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--color-medium-blue);
+        }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        aside li {
+            margin-bottom: 0.75rem;
+        }
+
+        aside a {
+            display: block;
+            padding: 0.75rem 1rem;
+            background-color: white;
+            color: var(--color-dark-blue);
+            text-decoration: none;
+            border-radius: 6px;
+            border: 1px solid var(--color-medium-blue);
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        aside a:hover {
+            background-color: var(--color-accent-blue);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #cards {
+                grid-template-columns: 1fr;
+            }
+
+            main.container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/" aria-current="page">Dashboard</a></li>
+            <li><a href="/bookings.html">Bookings</a></li>
+            <li><a href="/shoots.html">Shoots</a></li>
+            <li><a href="/equipment.html">Equipment</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <img src="https://images.unsplash.com/photo-1543351611-58f69d2d2235?q=80&w=1600&auto=format&fit=crop" alt="Dashboard" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin:8px 0">
+
+    <h2>Dashboard</h2>
+
+    <section id="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <!-- Cards will be populated by JavaScript -->
+    </section>
+
+    <aside>
+        <h3>Quick Actions</h3>
+        <ul>
+            <li><a href="/shoots.html">Open Shoots</a></li>
+            <li><a href="/invoices.html">Open Invoices</a></li>
+            <li><a href="/bookings.html">Manage Bookings</a></li>
+            <li><a href="/event-schedule.html">Schedule Event</a></li>
+        </ul>
+    </aside>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Us</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Dashboard page loaded");
+
+    // Sample function to simulate the JavaScript behavior
+    async function initializeDashboard() {
+        // Simulate API calls
+        const shoots = 12; // Sample data
+        const equip = 8;   // Sample data
+
+        const cards = [
+            { title: 'Assigned Shoots', value: shoots, link:'/shoots.html' },
+            { title: 'Equipment Items', value: equip,  link:'/shoots.html#equipment' },
+            { title: 'Pending Bookings', value: 5, link:'/bookings.html' },
+            { title: 'Upcoming Events', value: 3, link:'/event-schedule.html' }
+        ].map(c => `
+            <article>
+              <header>${c.title}</header>
+              <p style="font-size:2rem;font-weight:700">${c.value}</p>
+              <footer><a href="${c.link}">View Details</a></footer>
+            </article>`).join('');
+
+        document.getElementById('cards').innerHTML = cards;
+    }
+
+    // Initialize the dashboard
+    document.addEventListener('DOMContentLoaded', initializeDashboard);
+</script>
+</body>
+</html>

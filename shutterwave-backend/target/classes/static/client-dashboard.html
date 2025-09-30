@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Bookings • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2, h3 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        thead {
+            background-color: var(--color-medium-blue);
+        }
+
+        th {
+            color: var(--color-text);
+            font-weight: 600;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--color-light-blue);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--color-medium-blue);
+        }
+
+        tr:hover {
+            background-color: #d9ebff;
+        }
+
+        #payments {
+            background-color: var(--color-light-blue);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--color-accent-blue);
+        }
+
+        /* Custom button styling */
+        button, input[type="submit"], input[type="button"] {
+            background-color: var(--color-accent-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover, input[type="submit"]:hover, input[type="button"]:hover {
+            background-color: var(--color-dark-blue);
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/bookings.html" aria-current="page">My Bookings</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+            <li><a href="/logout.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <h2>My Bookings</h2>
+    <section>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Shoot</th>
+                <th>Status</th>
+                <th>Event Date</th>
+            </tr>
+            </thead>
+            <tbody id="rows">
+            <!-- Sample data - would be populated by JavaScript -->
+            <tr>
+                <td>BK001</td>
+                <td>Wedding Photography</td>
+                <td>Confirmed</td>
+                <td>2023-10-15</td>
+            </tr>
+            <tr>
+                <td>BK002</td>
+                <td>Portrait Session</td>
+                <td>Completed</td>
+                <td>2023-09-22</td>
+            </tr>
+            <tr>
+                <td>BK003</td>
+                <td>Corporate Event</td>
+                <td>Pending</td>
+                <td>2023-11-05</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section style="margin-top:20px">
+        <h3>Payments</h3>
+        <p>View payments associated to your invoices (via accounting).</p>
+        <div id="payments">
+            <em>Contact support for payment details linked to your invoices.</em>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Us</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("My Bookings page loaded");
+
+    // Sample function to simulate the JavaScript behavior
+    function simulateDataLoading() {
+        // In a real implementation, this would fetch data from an API
+        const bookings = [
+            { id: 'BK001', shootId: 'Wedding Photography', status: 'Confirmed', createdAt: '2023-10-15' },
+            { id: 'BK002', shootId: 'Portrait Session', status: 'Completed', createdAt: '2023-09-22' },
+            { id: 'BK003', shootId: 'Corporate Event', status: 'Pending', createdAt: '2023-11-05' }
+        ];
+
+        const rowsContainer = document.getElementById('rows');
+        rowsContainer.innerHTML = bookings.map(b => `
+                <tr>
+                    <td>${b.id}</td>
+                    <td>${b.shootId}</td>
+                    <td>${b.status}</td>
+                    <td>${b.createdAt ?? '-'}</td>
+                </tr>
+            `).join('');
+
+        document.getElementById('payments').innerHTML = '<em>Contact support for payment details linked to your invoices.</em>';
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', simulateDataLoading);
+</script>
+</body>
+</html>

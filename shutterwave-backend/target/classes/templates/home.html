@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShutterWave Creation — Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root{
+            --brand:#0d6efd;
+            --ink:#1e2a44;
+            --muted:#6c7a90;
+            --bg1:#e6f2ff;
+            --bg2:#f7fbff;
+        }
+        body{
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            background: linear-gradient(135deg,var(--bg1),var(--bg2));
+            color: var(--ink);
+        }
+        /* NAV */
+        .navbar{ background: var(--brand); }
+        .navbar .nav-link, .navbar .navbar-brand{ color:#fff !important; }
+        .navbar .btn-outline-light:hover{ color:#0d6efd !important; background:#fff !important; }
+
+        /* HERO */
+        /* ===== Hero slideshow ===== */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(13,110,253,.12);
+            background: #e9f3ff; /* fallback color while images load */
+        }
+
+        /* Slides wrapper */
+        .hero .slides {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Each slide is a full-bleed background */
+        .hero .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: heroFade 24s infinite ease-in-out;
+        }
+
+        /* Stagger the slides (4 slides -> 24s total) */
+        .hero .slide:nth-child(1) { animation-delay: 12s;  }
+        .hero .slide:nth-child(2) { animation-delay: 12s;  }
+        .hero .slide:nth-child(3) { animation-delay: 12s; }
+        .hero .slide:nth-child(4) { animation-delay: 12s; }
+
+        /* Crossfade timing:
+           - 0–20% visible, then fade out, stay hidden until next loop */
+        @keyframes heroFade {
+            0%   { opacity: 0; }
+            2%   { opacity: 1; }
+            20%  { opacity: 1; }
+            25%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Soft overlay for readability */
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(13,110,253,.25));
+            pointer-events: none;
+        }
+
+        /* Text content sits above slides */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            padding: 80px 28px;
+        }
+
+        /* Optional: pause animation on hover (desktop) */
+        @media (hover: hover) {
+            .hero:hover .slide {
+                animation-play-state: paused;
+            }
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .hero .slide { animation: none; opacity: 0; }
+            .hero .slide:first-child { opacity: 1; } /* show first image only */
+        }
+
+        /* Small screens */
+        @media (max-width: 576px) {
+            .hero { min-height: 56vh; }
+            .hero-content { padding: 48px 18px; }
+        }
+
+        /* SECTIONS */
+        .section-title{
+            color:#0b5ed7; font-weight:800; letter-spacing:.2px;
+        }
+        .card-soft{
+            border-radius: 14px;
+            border: 0;
+            box-shadow: 0 10px 28px rgba(13,110,253,.08);
+            background: #fff;
+        }
+
+        /* GALLERY */
+        .gallery img{
+            border-radius: 12px;
+            width: 100%; height: 220px; object-fit: cover;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .gallery img:hover{
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 32px rgba(0,0,0,.15);
+        }
+
+        /* TEAM */
+        .avatar{
+            width: 110px; height: 110px; object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 8px 18px rgba(13,110,253,.15);
+        }
+
+        /* FOOTER */
+        footer{
+            background: var(--brand); color:#fff;
+            border-radius: 16px 16px 0 0;
+            padding: 18px 0; margin-top: 56px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/}">📸 ShutterWave Creation</a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="nav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/calendar}">Calendar View</a></li>
+
+                <!-- Shown when NOT authenticated -->
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link" th:href="@{/login}">Login</a>
+                </li>
+
+                <!-- Shown when authenticated -->
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        👤 <span sec:authentication="name">user</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item" th:href="@{/admin}">Admin Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <!-- CSRF is disabled in your config, so plain POST works -->
+                            <form th:action="@{/logout}" method="post" class="px-3 py-1">
+                                <button type="submit" class="btn btn-link p-0 text-danger">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-outline-light btn-sm px-3" th:href="@{/booking}">Book Now</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="container my-4">
+    <div class="hero">
+        <!-- 4 rotating background slides -->
+        <div class="slides">
+            <!-- Camera close-up -->
+            <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1600&auto=format&fit=crop');"></div>
+            <!-- Photographer at work -->
+            <div class="slide" style="background-image:url('https://tse3.mm.bing.net/th/id/OIP.fhP-rHe1377Hy1SSkoPjyQHaEJ?pid=Api&P=0&h=220');"></div>
+            <!-- Studio lights / setup -->
+            <div class="slide" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.6yeAiDof_eYRNzNS_w5OMgHaE8?pid=Api&P=0&h=220');"></div>
+            <!-- Vintage film camera vibe -->
+            <div class="slide" style="background-image:url('https://tse3.mm.bing.net/th/id/OIP.--PG2gu6u_L7iG8Rt4lwOAHaEK?pid=Api&P=0&h=220');"></div>
+        </div>
+
+        <!-- Overlayed text / CTA -->
+        <div class="hero-content">
+            <h1 class="display-5 display-md-4 fw-bold">Capture Your Story in Light Blue</h1>
+            <p class="lead mb-4">
+                Weddings, portraits, corporate events &amp; lifestyle shoots — crafted with precision,
+                creativity and a love for timeless imagery.
+            </p>
+            <a class="btn btn-light btn-lg" th:href="@{/booking}">📅 Book a Session</a>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ABOUT -->
+<section class="container">
+    <div class="text-center my-4 my-md-5">
+        <h2 class="section-title">Why ShutterWave?</h2>
+        <p class="text-muted mx-auto" style="max-width: 720px;">
+            We blend artistry with technology — premium cameras, studio lighting, calibrated editing,
+            and a friendly team to make your session relaxed and memorable.
+        </p>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="container">
+    <div class="card-soft p-4 p-md-5">
+        <h3 class="section-title mb-3">Featured Gear &amp; Moments</h3>
+        <div class="row g-3 gallery">
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.IO41LFRN7UZWEs-A-Js9OgHaE8?pid=Api&P=0&h=220" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://www.wimarys.com/wp-content/uploads/2023/12/event-photography-tips.jpg" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://www.adobe.com/content/dam/cc/us/en/creativecloud/photography/discover/wedding-photography/wedding_P1_900x420.jpg.img.jpg" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.fjUhgFVlsOTVNLvW0DUiaAHaE8?pid=Api&P=0&h=220" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.bI0sp_6cScShY5JyuVCfHwHaFR?pid=Api&P=0&h=220" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.kvWVAkaY3sGkXohWHuhFKgHaE8?pid=Api&P=0&h=220" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.vV7rvpQD9a_nA3ZMbZ61-gHaE8?pid=Api&P=0&h=220" alt="Event Photography">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.l5HpEssk2IQWDCJGU8bETQHaEo?pid=Api&P=0&h=220" alt="Event Photography">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="container my-5">
+    <div class="card-soft p-4 p-md-5 text-center">
+        <h3 class="section-title mb-3">Our Team</h3>
+        <p class="text-muted mb-4">Friendly creatives dedicated to flawless results.</p>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-6 col-md-4 col-lg-3">
+                <img class="avatar mb-2" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=500&auto=format&fit=crop" alt="Alex Johnson">
+                <h6 class="mb-0">Alex Johnson</h6>
+                <small class="text-muted">Lead Photographer</small>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img class="avatar mb-2" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=500&auto=format&fit=crop" alt="Maria Garcia">
+                <h6 class="mb-0">Maria Garcia</h6>
+                <small class="text-muted">Creative Director</small>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img class="avatar mb-2" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=500&auto=format&fit=crop" alt="David Smith">
+                <h6 class="mb-0">David Smith</h6>
+                <small class="text-muted">Event Coordinator</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="container my-5">
+    <div class="card-soft p-4 p-md-5 d-md-flex align-items-center justify-content-between text-center text-md-start">
+        <div class="mb-3 mb-md-0">
+            <h4 class="mb-1">Ready to book your session?</h4>
+            <p class="text-muted mb-0">Pick a date in our calendar and we’ll handle the rest.</p>
+        </div>
+        <a class="btn btn-primary btn-lg px-4" th:href="@{/booking}">Book Now</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container text-center small">
+        © 2025 ShutterWave Creation — Capturing stories with passion 📸
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

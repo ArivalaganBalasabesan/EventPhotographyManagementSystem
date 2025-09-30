@@ -1,0 +1,329 @@
+<!--<!doctype html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="utf-8">-->
+<!--    <meta name="viewport" content="width=device-width,initial-scale=1">-->
+<!--    <title>Login • ShutterWave</title>-->
+<!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">-->
+<!--    <style>-->
+<!--        :root {-->
+<!--            &#45;&#45;color-light-blue: #e6f2ff;-->
+<!--            &#45;&#45;color-medium-blue: #b3d9ff;-->
+<!--            &#45;&#45;color-accent-blue: #4da6ff;-->
+<!--            &#45;&#45;color-dark-blue: #0066cc;-->
+<!--            &#45;&#45;color-text: #333;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            background: linear-gradient(135deg, var(&#45;&#45;color-light-blue) 0%, #ffffff 100%);-->
+<!--            color: var(&#45;&#45;color-text);-->
+<!--            min-height: 100vh;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;-->
+<!--            padding: 1rem;-->
+<!--        }-->
+
+<!--        main {-->
+<!--            background-color: white;-->
+<!--            border-radius: 16px;-->
+<!--            box-shadow: 0 8px 32px rgba(0, 102, 204, 0.15);-->
+<!--            padding: 2.5rem;-->
+<!--            max-width: 480px;-->
+<!--            width: 100%;-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        h2 {-->
+<!--            color: var(&#45;&#45;color-dark-blue);-->
+<!--            margin-bottom: 1.5rem;-->
+<!--            font-size: 1.8rem;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+
+<!--        /* Form styling */-->
+<!--        form {-->
+<!--            text-align: left;-->
+<!--        }-->
+
+<!--        label {-->
+<!--            display: block;-->
+<!--            margin-bottom: 1.5rem;-->
+<!--            font-weight: 500;-->
+<!--            color: var(&#45;&#45;color-dark-blue);-->
+<!--        }-->
+
+<!--        input, select {-->
+<!--            width: 100%;-->
+<!--            padding: 0.75rem;-->
+<!--            border: 1px solid var(&#45;&#45;color-medium-blue);-->
+<!--            border-radius: 8px;-->
+<!--            margin-top: 0.5rem;-->
+<!--            font-size: 1rem;-->
+<!--            transition: all 0.3s ease;-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+
+<!--        input:focus, select:focus {-->
+<!--            outline: none;-->
+<!--            border-color: var(&#45;&#45;color-accent-blue);-->
+<!--            box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.2);-->
+<!--        }-->
+
+<!--        /* Button styling */-->
+<!--        button {-->
+<!--            background-color: var(&#45;&#45;color-accent-blue);-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            border-radius: 8px;-->
+<!--            padding: 0.75rem 2rem;-->
+<!--            cursor: pointer;-->
+<!--            transition: all 0.3s ease;-->
+<!--            font-weight: 600;-->
+<!--            font-size: 1rem;-->
+<!--            width: 100%;-->
+<!--            margin-top: 0.5rem;-->
+<!--        }-->
+
+<!--        button:hover {-->
+<!--            background-color: var(&#45;&#45;color-dark-blue);-->
+<!--            transform: translateY(-2px);-->
+<!--            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);-->
+<!--        }-->
+
+<!--        button:active {-->
+<!--            transform: translateY(0);-->
+<!--        }-->
+
+<!--        /* Message styling */-->
+<!--        #msg {-->
+<!--            padding: 0.75rem;-->
+<!--            border-radius: 6px;-->
+<!--            margin: 1rem 0;-->
+<!--            font-weight: 500;-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        .error {-->
+<!--            background-color: #ffe6e6;-->
+<!--            color: #cc0000;-->
+<!--            border: 1px solid #ff9999;-->
+<!--        }-->
+
+<!--        .success {-->
+<!--            background-color: #e6ffe6;-->
+<!--            color: #006600;-->
+<!--            border: 1px solid #99cc99;-->
+<!--        }-->
+
+<!--        /* Link styling */-->
+<!--        p {-->
+<!--            margin-top: 1.5rem;-->
+<!--            color: var(&#45;&#45;color-text);-->
+<!--            opacity: 0.8;-->
+<!--        }-->
+
+<!--        a {-->
+<!--            color: var(&#45;&#45;color-accent-blue);-->
+<!--            text-decoration: none;-->
+<!--            font-weight: 500;-->
+<!--        }-->
+
+<!--        a:hover {-->
+<!--            color: var(&#45;&#45;color-dark-blue);-->
+<!--            text-decoration: underline;-->
+<!--        }-->
+
+<!--        /* Header styling */-->
+<!--        header {-->
+<!--            background-color: var(&#45;&#45;color-dark-blue);-->
+<!--            color: white;-->
+<!--            padding: 1rem 0;-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            width: 100%;-->
+<!--        }-->
+
+<!--        header a {-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        /* Toast notification */-->
+<!--        .toast {-->
+<!--            position: fixed;-->
+<!--            top: 20px;-->
+<!--            right: 20px;-->
+<!--            padding: 1rem 1.5rem;-->
+<!--            border-radius: 6px;-->
+<!--            color: white;-->
+<!--            font-weight: 500;-->
+<!--            z-index: 1000;-->
+<!--            box-shadow: 0 4px 12px rgba(0,0,0,0.15);-->
+<!--        }-->
+
+<!--        .toast.success {-->
+<!--            background-color: #28a745;-->
+<!--        }-->
+
+<!--        .toast.error {-->
+<!--            background-color: #dc3545;-->
+<!--        }-->
+
+<!--        /* Role-specific styling */-->
+<!--        #clid {-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        /* Responsive design */-->
+<!--        @media (max-width: 480px) {-->
+<!--            main {-->
+<!--                padding: 2rem 1.5rem;-->
+<!--            }-->
+
+<!--            h2 {-->
+<!--                font-size: 1.5rem;-->
+<!--            }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<header>-->
+<!--    <nav>-->
+<!--        <a href="/" style="font-weight: bold; font-size: 1.2rem;">ShutterWave</a>-->
+<!--        <ul>-->
+<!--            <li><a href="/about.html">About</a></li>-->
+<!--            <li><a href="/contact.html">Contact</a></li>-->
+<!--        </ul>-->
+<!--    </nav>-->
+<!--</header>-->
+
+<!--<main>-->
+<!--    <img src="https://images.unsplash.com/photo-1520975682031-ae5b1112bc31?q=80&w=1600&auto=format&fit=crop" alt="Login" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:1.5rem">-->
+
+<!--    <h2>Welcome to ShutterWave</h2>-->
+
+<!--    <form id="f">-->
+<!--        <label>Username-->
+<!--            <input name="username" required placeholder="Enter your username">-->
+<!--        </label>-->
+<!--        <label>Password-->
+<!--            <input name="password" type="password" required placeholder="Enter your password">-->
+<!--        </label>-->
+<!--        <label>Role-->
+<!--            <select name="role">-->
+<!--                <option value="photographer">Photographer</option>-->
+<!--                <option value="admin">Admin</option>-->
+<!--                <option value="client">Client</option>-->
+<!--                <option value="technical-support">Technical Support</option>-->
+<!--                <option value="photo-editor">Photo Editor</option>-->
+<!--            </select>-->
+<!--        </label>-->
+<!--        <label id="clid" style="display:none">Client ID-->
+<!--            <input name="clientId" type="number" min="1" placeholder="Enter client ID">-->
+<!--        </label>-->
+<!--        <button>Login to Your Account</button>-->
+<!--    </form>-->
+
+<!--    <p id="msg"></p>-->
+<!--    <p>New here? <a href="/register.html">Create an account</a></p>-->
+<!--</main>-->
+
+<!--<script>-->
+<!--    // This would be replaced with the actual module imports in a real implementation-->
+<!--    console.log("Login page loaded");-->
+
+<!--    // Toast notification function-->
+<!--    function toast(message, type = 'success') {-->
+<!--        const toastEl = document.createElement('div');-->
+<!--        toastEl.className = `toast ${type}`;-->
+<!--        toastEl.textContent = message;-->
+<!--        document.body.appendChild(toastEl);-->
+
+<!--        setTimeout(() => {-->
+<!--            toastEl.remove();-->
+<!--        }, 3000);-->
+<!--    }-->
+
+<!--    // Role selection handler-->
+<!--    const roleSel = document.querySelector('[name="role"]');-->
+<!--    roleSel.onchange = () => {-->
+<!--        document.getElementById('clid').style.display = roleSel.value === 'client' ? 'block' : 'none';-->
+<!--    };-->
+
+<!--    // Redirect function based on role-->
+<!--    const redirectByRole = (role) => {-->
+<!--        if (role === 'admin') {-->
+<!--            location.href = '/dashboard.html';-->
+<!--            return;-->
+<!--        }-->
+<!--        if (role === 'photographer') {-->
+<!--            location.href = '/photographer-dashboard.html';-->
+<!--            return;-->
+<!--        }-->
+<!--        if (role === 'technical-support') {-->
+<!--            location.href = '/vendors.html';-->
+<!--            return;-->
+<!--        }-->
+<!--        if (role === 'photo-editor') {-->
+<!--            location.href = '/photos.html';-->
+<!--            return;-->
+<!--        }-->
+<!--        location.href = '/client-dashboard.html';-->
+<!--    };-->
+
+<!--    // Form submission handler-->
+<!--    document.getElementById('f').onsubmit = async (e) => {-->
+<!--        e.preventDefault();-->
+<!--        const data = Object.fromEntries(new FormData(e.target));-->
+<!--        const msgElement = document.getElementById('msg');-->
+
+<!--        try {-->
+<!--            // Simulate API call - in real implementation, this would be the actual fetch-->
+<!--            console.log('Logging in with:', data);-->
+<!--            await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API delay-->
+
+<!--            // Simulate successful login-->
+<!--            localStorage.setItem('token', 'session-token');-->
+<!--            localStorage.setItem('role', data.role);-->
+<!--            if (data.clientId) localStorage.setItem('clientId', data.clientId);-->
+
+<!--            msgElement.textContent = 'Login successful! Redirecting...';-->
+<!--            msgElement.className = 'success';-->
+<!--            toast('Logged in successfully', 'success');-->
+
+<!--            // Redirect after short delay-->
+<!--            setTimeout(() => {-->
+<!--                redirectByRole(data.role);-->
+<!--            }, 1000);-->
+
+<!--        } catch (err) {-->
+<!--            // Fallback for demo/offline mode-->
+<!--            if (!navigator.onLine || /Network|Failed|fetch|CORS|timeout/i.test(err?.message || '')) {-->
+<!--                localStorage.setItem('token', 'dev-token');-->
+<!--                localStorage.setItem('role', data.role);-->
+<!--                if (data.clientId) localStorage.setItem('clientId', data.clientId);-->
+
+<!--                msgElement.textContent = 'Logged in (demo mode)';-->
+<!--                msgElement.className = 'success';-->
+<!--                toast('Logged in (demo mode)', 'success');-->
+
+<!--                setTimeout(() => {-->
+<!--                    redirectByRole(data.role);-->
+<!--                }, 1000);-->
+<!--                return;-->
+<!--            }-->
+
+<!--            msgElement.textContent = err.message || 'Login failed. Please try again.';-->
+<!--            msgElement.className = 'error';-->
+<!--            toast('Login failed', 'error');-->
+<!--        }-->
+<!--    };-->
+
+<!--    // Initialize the page-->
+<!--    document.addEventListener('DOMContentLoaded', () => {-->
+<!--        console.log('Login page initialized');-->
+<!--    });-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->

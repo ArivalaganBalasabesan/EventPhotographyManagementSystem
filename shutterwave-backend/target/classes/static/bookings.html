@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bookings • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: var(--color-dark-blue);
+        }
+
+        th {
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--color-light-blue);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--color-medium-blue);
+        }
+
+        tr:hover {
+            background-color: #d9ebff;
+        }
+
+        /* Form styling */
+        details {
+            background-color: var(--color-light-blue);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--color-medium-blue);
+        }
+
+        details summary {
+            background-color: var(--color-medium-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        details form {
+            padding: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--color-medium-blue);
+            border-radius: 4px;
+            margin-top: 0.25rem;
+        }
+
+        /* Button styling */
+        button, input[type="submit"] {
+            background-color: var(--color-accent-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+        button:hover, input[type="submit"]:hover {
+            background-color: var(--color-dark-blue);
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Status badges */
+        .status-pending {
+            background-color: #fff9e6;
+            color: #996600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background-color: #e6ffe6;
+            color: #006600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background-color: #e6f2ff;
+            color: #0066cc;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/bookings.html" aria-current="page">Bookings</a></li>
+            <li><a href="/audit-logs.html">Audit Logs</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+            <li><a href="/logout.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1600&auto=format&fit=crop" alt="Bookings" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:8px 0">
+
+    <h2>Bookings</h2>
+
+    <section style="max-width:720px">
+        <details>
+            <summary>Create New Booking</summary>
+            <form id="bf">
+                <label>Client ID
+                    <input name="clientId" type="number" required placeholder="Enter client ID">
+                </label>
+                <label>Shoot ID
+                    <input name="shootId" type="number" required placeholder="Enter shoot ID">
+                </label>
+                <label>Status
+                    <select name="status">
+                        <option>Pending</option>
+                        <option>Confirmed</option>
+                        <option>Completed</option>
+                    </select>
+                </label>
+                <button>Create Booking</button>
+            </form>
+        </details>
+    </section>
+
+    <section style="margin-top:16px">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Client</th>
+                <th>Shoot</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="rows">
+            <!-- Sample data - would be populated by JavaScript -->
+            <tr>
+                <td>BK001</td>
+                <td>CL123</td>
+                <td>SH456</td>
+                <td>
+                    <select data-id="BK001" class="st">
+                        <option>Pending</option>
+                        <option selected>Confirmed</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+                <td><button data-save="BK001">Save</button></td>
+            </tr>
+            <tr>
+                <td>BK002</td>
+                <td>CL124</td>
+                <td>SH457</td>
+                <td>
+                    <select data-id="BK002" class="st">
+                        <option selected>Pending</option>
+                        <option>Confirmed</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+                <td><button data-save="BK002">Save</button></td>
+            </tr>
+            <tr>
+                <td>BK003</td>
+                <td>CL125</td>
+                <td>SH458</td>
+                <td>
+                    <select data-id="BK003" class="st">
+                        <option>Pending</option>
+                        <option>Confirmed</option>
+                        <option selected>Completed</option>
+                    </select>
+                </td>
+                <td><button data-save="BK003">Save</button></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Us</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Bookings page loaded");
+
+    // Toast notification function
+    function toast(message, type = 'success') {
+        const toastEl = document.createElement('div');
+        toastEl.className = `toast ${type}`;
+        toastEl.textContent = message;
+        document.body.appendChild(toastEl);
+
+        setTimeout(() => {
+            toastEl.remove();
+        }, 3000);
+    }
+
+    // Sample function to simulate the JavaScript behavior
+    async function load() {
+        // In a real implementation, this would fetch data from an API
+        const data = [
+            { id: 'BK001', clientId: 'CL123', shootId: 'SH456', status: 'Confirmed' },
+            { id: 'BK002', clientId: 'CL124', shootId: 'SH457', status: 'Pending' },
+            { id: 'BK003', clientId: 'CL125', shootId: 'SH458', status: 'Completed' }
+        ];
+
+        const rowsContainer = document.getElementById('rows');
+        rowsContainer.innerHTML = data.map(b => `
+                <tr>
+                    <td>${b.id}</td>
+                    <td>${b.clientId}</td>
+                    <td>${b.shootId}</td>
+                    <td>
+                        <select data-id="${b.id}" class="st">
+                            ${['Pending','Confirmed','Completed'].map(s => `<option ${b.status===s?'selected':''}>${s}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td><button data-save="${b.id}">Save</button></td>
+                </tr>
+            `).join('');
+    }
+
+    // Form submission handler
+    document.getElementById('bf').onsubmit = async (e) => {
+        e.preventDefault();
+        const form = Object.fromEntries(new FormData(e.target).entries());
+        // In a real implementation, this would call createBooking API
+        console.log('Creating booking:', form);
+        toast('Booking created successfully', 'success');
+        e.target.reset();
+        load();
+    };
+
+    // Save button click handler
+    document.getElementById('rows').onclick = async (e) => {
+        const id = e.target.dataset.save;
+        if (!id) return;
+        const sel = e.target.closest('tr').querySelector('select.st');
+        // In a real implementation, this would call updateBooking API
+        console.log('Updating booking:', id, 'status:', sel.value);
+        toast('Status updated successfully', 'success');
+    };
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>

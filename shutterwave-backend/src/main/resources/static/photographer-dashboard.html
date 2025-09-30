@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Photographer Dashboard • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Form styling */
+        form {
+            background-color: var(--color-light-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--color-medium-blue);
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-dark-blue);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-medium-blue);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--color-accent-blue);
+            box-shadow: 0 0 0 2px rgba(77, 166, 255, 0.2);
+        }
+
+        /* Button styling */
+        button {
+            background-color: var(--color-accent-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: var(--color-dark-blue);
+            transform: translateY(-1px);
+        }
+
+        /* Assignment cards styling */
+        #assignments article {
+            background-color: var(--color-light-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--color-medium-blue);
+            transition: all 0.3s ease;
+        }
+
+        #assignments article:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+        }
+
+        #assignments article header {
+            color: var(--color-dark-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        #assignments article p {
+            margin: 0.75rem 0;
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+
+        #assignments article footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-medium-blue);
+        }
+
+        #assignments article footer em {
+            color: var(--color-dark-blue);
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        #assignments article footer span {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        #assignments article footer button {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        #assignments article footer button[data-st="In Progress"] {
+            background-color: #ffa500;
+        }
+
+        #assignments article footer button[data-st="In Progress"]:hover {
+            background-color: #e69500;
+        }
+
+        #assignments article footer button[data-st="Completed"] {
+            background-color: #28a745;
+        }
+
+        #assignments article footer button[data-st="Completed"]:hover {
+            background-color: #218838;
+        }
+
+        /* Status badges */
+        .status-pending {
+            color: #856404;
+            background-color: #fff3cd;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-in-progress {
+            color: #004085;
+            background-color: #cce5ff;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            color: #155724;
+            background-color: #d4edda;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            main.container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            #assignments article footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            #assignments article footer span {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            form {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/photographer-dashboard.html" aria-current="page">My Assignments</a></li>
+            <li><a href="/equipment.html">Equipment</a></li>
+            <li><a href="/schedule.html">Schedule</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?q=80&w=1600&auto=format&fit=crop" alt="Photographer" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:8px 0">
+
+    <h2>My Assignments</h2>
+
+    <section style="max-width:840px">
+        <form id="pf" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
+            <label style="flex:1;min-width:200px">Photographer ID
+                <input name="pid" placeholder="e.g., PHOTOG123" required>
+            </label>
+            <button>Load Assignments</button>
+        </form>
+        <div id="assignments">
+            <!-- Assignments will be populated by JavaScript -->
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Support</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Photographer Dashboard page loaded");
+
+    // Toast notification function
+    function toast(message, type = 'success') {
+        const toastEl = document.createElement('div');
+        toastEl.className = `toast ${type}`;
+        toastEl.textContent = message;
+        document.body.appendChild(toastEl);
+
+        setTimeout(() => {
+            toastEl.remove();
+        }, 3000);
+    }
+
+    // Sample function to simulate the JavaScript behavior
+    async function render(pid) {
+        // In a real implementation, this would fetch data from an API
+        const data = [
+            {
+                id: 'SH001',
+                eventDate: '2023-11-15 14:00',
+                location: 'Central Park Wedding',
+                details: 'Outdoor wedding ceremony and reception. Bring wide-angle lens and flash equipment.',
+                status: 'Scheduled'
+            },
+            {
+                id: 'SH002',
+                eventDate: '2023-11-18 10:00',
+                location: 'Corporate Office Headshots',
+                details: 'Individual and team headshots for annual report. Studio setup required.',
+                status: 'In Progress'
+            },
+            {
+                id: 'SH003',
+                eventDate: '2023-11-20 16:30',
+                location: 'Product Launch Event',
+                details: 'Event photography for new product launch. Action shots and guest interactions.',
+                status: 'Completed'
+            }
+        ];
+
+        const assignmentsContainer = document.getElementById('assignments');
+        assignmentsContainer.innerHTML = data.map(s => `
+                <article>
+                    <header>Assignment #${s.id} • ${s.eventDate ?? '-'} @ ${s.location ?? '-'}</header>
+                    <p>${s.details ?? 'No additional details provided.'}</p>
+                    <footer>
+                        <em>Status: <span class="status-${s.status.toLowerCase().replace(' ', '-')}">${s.status}</span></em>
+                        <span style="display:flex; gap:8px">
+                            <button data-id="${s.id}" data-st="In Progress">Mark In Progress</button>
+                            <button data-id="${s.id}" data-st="Completed">Mark Completed</button>
+                        </span>
+                    </footer>
+                </article>
+            `).join('');
+
+        // Add event listeners for status update buttons
+        assignmentsContainer.onclick = async (e) => {
+            const id = e.target.dataset.id;
+            const st = e.target.dataset.st;
+            if (!id || !st) return;
+
+            // In a real implementation, this would call the API
+            console.log('Updating assignment:', id, 'to status:', st);
+            await new Promise(resolve => setTimeout(resolve, 500)); // Simulate API call
+
+            toast('Status updated successfully', 'success');
+            render(pid); // Refresh the assignments
+        };
+    }
+
+    // Form submission handler
+    document.getElementById('pf').onsubmit = async (e) => {
+        e.preventDefault();
+        const pid = new FormData(e.target).get('pid');
+
+        // Save photographer ID for future use
+        localStorage.setItem('photographerId', pid);
+
+        // In a real implementation, this would validate the ID
+        console.log('Loading assignments for photographer:', pid);
+        toast('Loading assignments...', 'success');
+
+        render(pid);
+    };
+
+    // Load saved photographer ID if available
+    const saved = localStorage.getItem('photographerId');
+    if (saved) {
+        document.querySelector('[name="pid"]').value = saved;
+        render(saved);
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('Photographer Dashboard initialized');
+    });
+</script>
+</body>
+</html>

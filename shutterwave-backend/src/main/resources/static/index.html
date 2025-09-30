@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--color-light-blue) 0%, #ffffff 100%);
+            color: var(--color-text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        main {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 102, 204, 0.15);
+            padding: 3rem 2rem;
+            margin: 2rem;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--color-dark-blue);
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1.5rem 0 0.5rem 0;
+            background: linear-gradient(135deg, var(--color-dark-blue) 0%, var(--color-accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            color: var(--color-text);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .links a {
+            background-color: var(--color-accent-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-accent-blue);
+        }
+
+        .links a:hover {
+            background-color: white;
+            color: var(--color-accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+        }
+
+        .links a:first-child {
+            background-color: white;
+            color: var(--color-accent-blue);
+        }
+
+        .links a:first-child:hover {
+            background-color: var(--color-accent-blue);
+            color: white;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .feature-card {
+            background-color: var(--color-light-blue);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-accent-blue);
+        }
+
+        .feature-card h3 {
+            color: var(--color-dark-blue);
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-medium-blue);
+            color: var(--color-text);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            main {
+                padding: 2rem 1.5rem;
+            }
+
+            .links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .links a {
+                width: 200px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1600&auto=format&fit=crop" alt="Hero" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15)">
+
+    <h1>ShutterWave</h1>
+    <p>Professional Event Photography Management System</p>
+
+    <div class="links">
+        <a href="/login.html">Login to Your Account</a>
+        <a href="/dashboard.html">View Dashboard</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <h3>📸 Event Management</h3>
+            <p>Schedule and manage photography events with ease</p>
+        </div>
+        <div class="feature-card">
+            <h3>👥 Client Portal</h3>
+            <p>Provide clients with easy access to their photos and bookings</p>
+        </div>
+        <div class="feature-card">
+            <h3>🛠 Equipment Tracking</h3>
+            <p>Manage photography equipment and maintenance schedules</p>
+        </div>
+        <div class="feature-card">
+            <h3>💼 Booking System</h3>
+            <p>Streamlined booking process for clients and photographers</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+    </footer>
+</main>
+
+<script>
+    // Check authentication and redirect if needed
+    const token = localStorage.getItem('token');
+    const role = (localStorage.getItem('role') || '').toLowerCase();
+
+    if (token) {
+        if (role === 'admin') {
+            location.href = '/dashboard.html';
+        } else if (role === 'photographer') {
+            location.href = '/photographer-dashboard.html';
+        } else if (role === 'technical-support') {
+            location.href = '/vendors.html';
+        } else if (role === 'photo-editor') {
+            location.href = '/photos.html';
+        } else {
+            location.href = '/client-dashboard.html';
+        }
+    }
+    // If no token, user stays on this landing page
+</script>
+</body>
+</html>

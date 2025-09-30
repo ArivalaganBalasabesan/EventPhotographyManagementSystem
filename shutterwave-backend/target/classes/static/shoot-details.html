@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shoot Details • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        h3 {
+            color: var(--color-dark-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Header info styling */
+        #meta {
+            background-color: var(--color-light-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-accent-blue);
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+            color: var(--color-text);
+        }
+
+        /* Form styling */
+        section {
+            background-color: var(--color-light-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid var(--color-medium-blue);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--color-dark-blue);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-medium-blue);
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--color-accent-blue);
+            box-shadow: 0 0 0 2px rgba(77, 166, 255, 0.2);
+        }
+
+        /* Button styling */
+        button {
+            background-color: var(--color-accent-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: var(--color-dark-blue);
+            transform: translateY(-1px);
+        }
+
+        /* Small text styling */
+        small {
+            display: block;
+            margin-top: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background-color: var(--color-medium-blue);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--color-dark-blue);
+        }
+
+        /* Status badge styling */
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .status-scheduled {
+            background-color: #e6f2ff;
+            color: var(--color-dark-blue);
+        }
+
+        .status-in-progress {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons a {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons a:hover {
+            background-color: var(--color-accent-blue);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            main.container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            section {
+                padding: 1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/shoots.html">Shoots</a></li>
+            <li><a href="/bookings.html">Bookings</a></li>
+            <li><a href="/photos.html">Photos</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <h2 id="title">Shoot Details</h2>
+    <p id="meta">Loading shoot information...</p>
+
+    <section>
+        <h3>📋 Update Status</h3>
+        <form id="status-form" style="max-width:420px">
+            <label>Current Status
+                <select name="status">
+                    <option>Scheduled</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
+                </select>
+            </label>
+            <button>💾 Save Status</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>📤 Batch Upload</h3>
+        <form id="upload-form" style="max-width:420px">
+            <label>Enter comma-separated file names or URLs
+                <input name="files" placeholder="img001.jpg, https://example.com/pic.jpg, photo123.png">
+            </label>
+            <button>🚀 Upload Files</button>
+            <small>This creates photo records via the API. Connect to your actual storage system as needed.</small>
+        </form>
+    </section>
+
+    <div class="action-buttons">
+        <a href="/shoots.html">← Back to All Shoots</a>
+        <a href="/photos.html">View All Photos →</a>
+        <a href="/invoices.html">Manage Invoices →</a>
+    </div>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Support</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Shoot Details page loaded");
+
+    // Toast notification function
+    function toast(message, type = 'success') {
+        const toastEl = document.createElement('div');
+        toastEl.className = `toast ${type}`;
+        toastEl.textContent = message;
+        document.body.appendChild(toastEl);
+
+        setTimeout(() => {
+            toastEl.remove();
+        }, 3000);
+    }
+
+    // Sample function to simulate the JavaScript behavior
+    async function initializePage() {
+        // Get shoot ID from URL parameters
+        const urlParams = new URLSearchParams(location.search);
+        const id = urlParams.get('id') || 'SH001';
+
+        // In a real implementation, this would fetch data from an API
+        const shoot = {
+            id: id,
+            location: 'Central Park Wedding Venue',
+            eventDate: '2023-11-15 14:00',
+            details: 'Outdoor wedding ceremony with reception. Golden hour photography required.',
+            status: 'Scheduled'
+        };
+
+        // Update page content
+        document.getElementById('title').textContent = `Shoot #${shoot.id}`;
+        document.getElementById('meta').innerHTML = `
+                <strong>Location:</strong> ${shoot.location}<br>
+                <strong>Date & Time:</strong> ${shoot.eventDate}<br>
+                <strong>Details:</strong> ${shoot.details}<br>
+                <strong>Status:</strong> <span class="status-badge status-${shoot.status.toLowerCase().replace(' ', '-')}">${shoot.status}</span>
+            `;
+
+        // Set current status in dropdown
+        document.querySelector('#status-form select').value = shoot.status;
+    }
+
+    // Status form handler
+    document.getElementById('status-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const status = new FormData(e.target).get('status');
+
+        // In a real implementation, this would call the API
+        console.log('Updating status to:', status);
+        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate API call
+
+        // Update status badge
+        const statusElement = document.querySelector('.status-badge');
+        statusElement.textContent = status;
+        statusElement.className = `status-badge status-${status.toLowerCase().replace(' ', '-')}`;
+
+        toast('Status updated successfully', 'success');
+    };
+
+    // Upload form handler
+    document.getElementById('upload-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const files = (new FormData(e.target).get('files') || '')
+            .split(',').map(x => x.trim()).filter(Boolean);
+
+        if (!files.length) {
+            toast('Please enter at least one file name or URL', 'error');
+            return;
+        }
+
+        // In a real implementation, this would call the API
+        console.log('Uploading files:', files);
+        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+
+        toast(`Successfully uploaded ${files.length} file(s)`, 'success');
+        e.target.reset();
+    };
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', initializePage);
+</script>
+</body>
+</html>

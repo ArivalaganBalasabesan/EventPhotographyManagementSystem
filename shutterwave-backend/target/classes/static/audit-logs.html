@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Audit Logs • ShutterWave</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mvp.css@1.12/mvp.css">
+    <style>
+        :root {
+            --color-light-blue: #e6f2ff;
+            --color-medium-blue: #b3d9ff;
+            --color-accent-blue: #4da6ff;
+            --color-dark-blue: #0066cc;
+            --color-text: #333;
+        }
+
+        body {
+            background-color: var(--color-light-blue);
+            color: var(--color-text);
+        }
+
+        main.container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        h2 {
+            color: var(--color-dark-blue);
+            border-bottom: 2px solid var(--color-medium-blue);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: var(--color-dark-blue);
+        }
+
+        th {
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--color-light-blue);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--color-medium-blue);
+        }
+
+        tr:hover {
+            background-color: #d9ebff;
+        }
+
+        /* Header styling */
+        header {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 1rem 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--color-medium-blue);
+            color: var(--color-text);
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Custom button styling */
+        button, input[type="submit"], input[type="button"] {
+            background-color: var(--color-accent-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover, input[type="submit"]:hover, input[type="button"]:hover {
+            background-color: var(--color-dark-blue);
+        }
+
+        /* Filter controls */
+        .filters {
+            background-color: var(--color-light-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filters select, .filters input {
+            padding: 0.5rem;
+            border: 1px solid var(--color-medium-blue);
+            border-radius: 4px;
+        }
+
+        /* Status badges */
+        .status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background-color: #e6ffe6;
+            color: #006600;
+        }
+
+        .status-warning {
+            background-color: #fff9e6;
+            color: #996600;
+        }
+
+        .status-error {
+            background-color: #ffe6e6;
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">ShutterWave</a>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/bookings.html">Bookings</a></li>
+            <li><a href="/audit-logs.html" aria-current="page">Audit Logs</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+            <li><a href="/logout.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <img src="https://images.unsplash.com/photo-1551292831-023188e78222?q=80&w=1600&auto=format&fit=crop" alt="Audit Logs" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:8px 0">
+
+    <h2>Audit Logs</h2>
+
+    <div class="filters">
+        <div>
+            <label for="action-filter">Action Type:</label>
+            <select id="action-filter">
+                <option value="all">All Actions</option>
+                <option value="login">Login</option>
+                <option value="create">Create</option>
+                <option value="update">Update</option>
+                <option value="delete">Delete</option>
+            </select>
+        </div>
+        <div>
+            <label for="user-filter">User:</label>
+            <select id="user-filter">
+                <option value="all">All Users</option>
+                <option value="admin">Admin</option>
+                <option value="photographer">Photographer</option>
+                <option value="client">Client</option>
+            </select>
+        </div>
+        <div>
+            <label for="date-filter">Date Range:</label>
+            <input type="date" id="date-filter">
+        </div>
+        <button>Apply Filters</button>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Action</th>
+            <th>User</th>
+            <th>Timestamp</th>
+        </tr>
+        </thead>
+        <tbody id="rows">
+        <!-- Sample data - would be populated by JavaScript -->
+        <tr>
+            <td>AL001</td>
+            <td><span class="status status-success">Login</span></td>
+            <td>admin@shutterwave.com</td>
+            <td>2023-10-15 09:23:45</td>
+        </tr>
+        <tr>
+            <td>AL002</td>
+            <td><span class="status status-success">Create</span></td>
+            <td>photographer@shutterwave.com</td>
+            <td>2023-10-15 10:15:32</td>
+        </tr>
+        <tr>
+            <td>AL003</td>
+            <td><span class="status status-warning">Update</span></td>
+            <td>client@example.com</td>
+            <td>2023-10-14 14:42:18</td>
+        </tr>
+        <tr>
+            <td>AL004</td>
+            <td><span class="status status-error">Delete</span></td>
+            <td>admin@shutterwave.com</td>
+            <td>2023-10-14 11:05:57</td>
+        </tr>
+        <tr>
+            <td>AL005</td>
+            <td><span class="status status-success">Login</span></td>
+            <td>client@example.com</td>
+            <td>2023-10-13 16:30:22</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer>
+    <div style="text-align: center;">
+        <p>&copy; 2023 ShutterWave Photography. All rights reserved.</p>
+        <p><a href="/contact.html" style="color: var(--color-dark-blue);">Contact Us</a> | <a href="/privacy.html" style="color: var(--color-dark-blue);">Privacy Policy</a></p>
+    </div>
+</footer>
+
+<script>
+    // This would be replaced with the actual module imports in a real implementation
+    console.log("Audit Logs page loaded");
+
+    // Sample function to simulate the JavaScript behavior
+    function simulateDataLoading() {
+        // In a real implementation, this would fetch data from an API
+        const logs = [
+            { id: 'AL001', action: 'Login', user: 'admin@shutterwave.com', timestamp: '2023-10-15 09:23:45' },
+            { id: 'AL002', action: 'Create', user: 'photographer@shutterwave.com', timestamp: '2023-10-15 10:15:32' },
+            { id: 'AL003', action: 'Update', user: 'client@example.com', timestamp: '2023-10-14 14:42:18' },
+            { id: 'AL004', action: 'Delete', user: 'admin@shutterwave.com', timestamp: '2023-10-14 11:05:57' },
+            { id: 'AL005', action: 'Login', user: 'client@example.com', timestamp: '2023-10-13 16:30:22' }
+        ];
+
+        const rowsContainer = document.getElementById('rows');
+        rowsContainer.innerHTML = logs.map(l => `
+                <tr>
+                    <td>${l.id}</td>
+                    <td><span class="status status-${getStatusClass(l.action)}">${l.action ?? '-'}</span></td>
+                    <td>${l.user ?? '-'}</td>
+                    <td>${l.timestamp ?? '-'}</td>
+                </tr>
+            `).join('');
+    }
+
+    // Helper function to determine status class based on action type
+    function getStatusClass(action) {
+        switch(action.toLowerCase()) {
+            case 'login':
+            case 'create':
+                return 'success';
+            case 'update':
+                return 'warning';
+            case 'delete':
+                return 'error';
+            default:
+                return '';
+        }
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', simulateDataLoading);
+</script>
+</body>
+</html>

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-2: feat(repo): create CustomerRepository interface -->
+<!-- commit-4: feat(controller): add REST endpoints for customer management -->

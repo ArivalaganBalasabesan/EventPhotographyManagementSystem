@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-4: feat(controller): add REST endpoints for customer management -->
+<!-- commit-5: fix(customer): validate phone number format with regex pattern -->

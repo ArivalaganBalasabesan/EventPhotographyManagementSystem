@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-5: fix(customer): validate phone number format with regex pattern -->
+<!-- commit-6: refactor(model): add lombok getters and setters annotations -->

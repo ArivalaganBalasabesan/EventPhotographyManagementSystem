@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-6: refactor(model): add lombok getters and setters annotations -->
+<!-- commit-7: feat(schema): update database schema with customer foreign keys -->

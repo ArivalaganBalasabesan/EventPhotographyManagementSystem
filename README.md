@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-7: feat(schema): update database schema with customer foreign keys -->
+<!-- commit-8: feat(model): add Booking status enumeration (PENDING, CONFIRMED, COMPLETED) -->

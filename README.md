@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-8: feat(model): add Booking status enumeration (PENDING, CONFIRMED, COMPLETED) -->
+<!-- commit-9: feat(service): add booking date availability verification -->

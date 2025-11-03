@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-11: feat(model): define PhotographyPackage model with hourly rates -->
+<!-- commit-12: feat(repo): add PackageRepository with custom query methods -->

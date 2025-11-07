@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-12: feat(repo): add PackageRepository with custom query methods -->
+<!-- commit-13: feat(service): implement package selection and price calculation -->

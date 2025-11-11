@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-13: feat(service): implement package selection and price calculation -->
+<!-- commit-14: feat(controller): add PackageController for wedding and portrait tiers -->

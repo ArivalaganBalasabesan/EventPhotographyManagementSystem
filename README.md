@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-14: feat(controller): add PackageController for wedding and portrait tiers -->
+<!-- commit-15: fix(price): handle decimal precision rounding on tax computation -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-15: fix(price): handle decimal precision rounding on tax computation -->
+<!-- commit-16: style(frontend): update pricing table view with badge highlights -->

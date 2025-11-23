@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-16: style(frontend): update pricing table view with badge highlights -->
+<!-- commit-17: refactor(service): optimize shoot assignment based on photographer availability -->

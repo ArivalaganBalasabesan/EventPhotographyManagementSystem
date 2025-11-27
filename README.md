@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-18: feat(dto): create BookingRequestDto and BookingResponseDto -->
+<!-- commit-19: fix(validation): add javax validation annotations on booking request payload -->

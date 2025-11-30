@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-19: fix(validation): add javax validation annotations on booking request payload -->
+<!-- commit-20: docs: document api endpoints for packages and pricing tiers -->

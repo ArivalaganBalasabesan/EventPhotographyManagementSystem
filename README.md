@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-20: docs: document api endpoints for packages and pricing tiers -->
+<!-- commit-21: feat(model): add EquipmentCategory enum for cameras, lenses, and lighting -->

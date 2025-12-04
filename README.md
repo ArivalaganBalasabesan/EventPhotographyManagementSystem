@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-21: feat(model): add EquipmentCategory enum for cameras, lenses, and lighting -->
+<!-- commit-22: feat(service): check equipment maintenance schedule before assignment -->

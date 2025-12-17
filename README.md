@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-24: fix(equipment): prevent duplicate gear checkout for overlapping shoots -->
+<!-- commit-25: refactor(dao): optimize equipment query with join fetch -->

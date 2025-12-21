@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-25: refactor(dao): optimize equipment query with join fetch -->
+<!-- commit-26: feat(model): add Payment entity model with transaction reference -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-26: feat(model): add Payment entity model with transaction reference -->
+<!-- commit-27: feat(repo): create PaymentRepository with findByBookingId query -->

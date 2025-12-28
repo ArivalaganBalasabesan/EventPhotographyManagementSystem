@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-27: feat(repo): create PaymentRepository with findByBookingId query -->
+<!-- commit-28: feat(service): implement advance deposit payment processing stub -->

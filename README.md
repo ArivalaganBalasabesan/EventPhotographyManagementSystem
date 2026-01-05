@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-29: chore: update spring boot dependencies in pom.xml -->
+<!-- commit-30: feat(invoice): implement invoice number generator utility -->

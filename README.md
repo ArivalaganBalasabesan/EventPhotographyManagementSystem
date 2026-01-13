@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-32: feat(service): add generateInvoiceSummary method in InvoiceService -->
+<!-- commit-33: feat(controller): expose endpoint to download invoice pdf data -->

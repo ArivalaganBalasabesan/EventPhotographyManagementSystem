@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-33: feat(controller): expose endpoint to download invoice pdf data -->
+<!-- commit-34: fix(invoice): correct total calculation when discount coupon applied -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-34: fix(invoice): correct total calculation when discount coupon applied -->
+<!-- commit-35: refactor(config): externalize application properties and db connection credentials -->

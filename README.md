@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-39: feat(service): implement ReviewService with moderation workflow -->
+<!-- commit-40: feat(controller): add review submission endpoint with star rating validation -->

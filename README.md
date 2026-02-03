@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-38: test(invoice): add unit test cases for invoice tax and subtotal computation -->
+<!-- commit-39: feat(service): implement ReviewService with moderation workflow -->

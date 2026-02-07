@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-40: feat(controller): add review submission endpoint with star rating validation -->
+<!-- commit-41: style(frontend): design star rating interactive component in app.html -->

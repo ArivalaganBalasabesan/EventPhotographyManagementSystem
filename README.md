@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-42: fix(review): prevent review submission for uncompleted photography shoots -->
+<!-- commit-43: feat(gallery): add category tags for wedding, birthday, and corporate events -->

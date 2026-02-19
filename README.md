@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-43: feat(gallery): add category tags for wedding, birthday, and corporate events -->
+<!-- commit-44: feat(photo): add watermark rendering flag in Photo entity -->

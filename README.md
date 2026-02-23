@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-44: feat(photo): add watermark rendering flag in Photo entity -->
+<!-- commit-45: refactor(service): streamline photo metadata extraction (ISO, shutter, aperture) -->

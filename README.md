@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-49: feat(security): define roles for ROLE_ADMIN, ROLE_PHOTOGRAPHER, ROLE_CLIENT -->
+<!-- commit-50: fix(security): resolve cors preflight options request rejection -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-50: fix(security): resolve cors preflight options request rejection -->
+<!-- commit-51: feat(controller): implement AuthController login and refresh token endpoints -->

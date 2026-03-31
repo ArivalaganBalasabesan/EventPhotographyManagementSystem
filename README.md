@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-54: fix(auth): redirect unauthenticated users to login page -->
+<!-- commit-55: docs: document authentication flow and token refresh instructions -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-55: docs: document authentication flow and token refresh instructions -->
+<!-- commit-56: feat(notify): add EmailNotificationService interface -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-57: feat(notify): implement booking confirmation email template renderer -->
+<!-- commit-58: feat(notify): dispatch email notification upon shoot schedule change -->

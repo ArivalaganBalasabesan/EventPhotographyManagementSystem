@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-58: feat(notify): dispatch email notification upon shoot schedule change -->
+<!-- commit-59: fix(notify): handle smtp connection timeout gracefully without failing request -->

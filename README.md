@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-61: feat(controller): expose admin dashboard metrics endpoint -->
+<!-- commit-62: style(dashboard): render revenue summary cards with icons in dashboard.html -->

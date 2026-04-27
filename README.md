@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-62: style(dashboard): render revenue summary cards with icons in dashboard.html -->
+<!-- commit-63: refactor(service): extract common validation logic into ShootValidator -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-64: feat(calendar): implement shoot calendar view model -->
+<!-- commit-65: feat(controller): add endpoint to fetch shoots formatted for calendar display -->

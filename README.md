@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-63: refactor(service): extract common validation logic into ShootValidator -->
+<!-- commit-64: feat(calendar): implement shoot calendar view model -->

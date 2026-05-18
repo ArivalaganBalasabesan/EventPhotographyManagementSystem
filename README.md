@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-68: feat(export): add CSV export utility for customer and booking records -->
+<!-- commit-69: feat(controller): add admin endpoint to trigger report export -->

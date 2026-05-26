@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-70: test(controller): add mockMvc tests for ShootController -->
+<!-- commit-71: refactor(exception): implement GlobalExceptionHandler with standardized error responses -->

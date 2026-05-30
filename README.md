@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-71: refactor(exception): implement GlobalExceptionHandler with standardized error responses -->
+<!-- commit-72: fix(exception): map ResourceNotFoundException to HTTP 404 with helpful message -->

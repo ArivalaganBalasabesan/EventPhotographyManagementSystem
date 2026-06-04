@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-72: fix(exception): map ResourceNotFoundException to HTTP 404 with helpful message -->
+<!-- commit-73: feat(upload): configure multipart file upload size limits for high-res photos -->

@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-74: feat(service): add thumbnail generation helper using java imageio -->
+<!-- commit-75: feat(controller): add batch photo upload endpoint for completed events -->

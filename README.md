@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-75: feat(controller): add batch photo upload endpoint for completed events -->
+<!-- commit-76: fix(upload): reject unsupported image extensions and validate mime types -->

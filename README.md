@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-77: style(gallery): display loading skeletons while images load -->
+<!-- commit-78: feat(client): add client proofing gallery with favorite selection toggle -->

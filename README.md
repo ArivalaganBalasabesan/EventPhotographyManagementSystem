@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-78: feat(client): add client proofing gallery with favorite selection toggle -->
+<!-- commit-79: feat(service): track client selections and export shortlist for retouching -->

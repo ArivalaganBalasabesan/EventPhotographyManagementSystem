@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-79: feat(service): track client selections and export shortlist for retouching -->
+<!-- commit-80: perf(cache): add ehcache configuration for equipment catalog queries -->

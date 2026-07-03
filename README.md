@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-81: feat(location): add ShootLocation model with venue details and gps coordinates -->
+<!-- commit-82: feat(service): check travel radius limits from main studio location -->

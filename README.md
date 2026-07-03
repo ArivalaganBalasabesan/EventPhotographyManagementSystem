@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-80: perf(cache): add ehcache configuration for equipment catalog queries -->
+<!-- commit-81: feat(location): add ShootLocation model with venue details and gps coordinates -->

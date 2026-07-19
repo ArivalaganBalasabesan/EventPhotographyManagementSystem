@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-85: feat(contract): add digital contract terms acceptance boolean on booking -->
+<!-- commit-86: style(frontend): modal popup displaying contract terms and conditions -->

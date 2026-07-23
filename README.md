@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-86: style(frontend): modal popup displaying contract terms and conditions -->
+<!-- commit-87: refactor(service): decouple contract generation into ContractService -->

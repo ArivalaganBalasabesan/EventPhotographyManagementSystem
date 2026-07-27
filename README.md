@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-87: refactor(service): decouple contract generation into ContractService -->
+<!-- commit-88: test(contract): verify booking cannot proceed without terms acceptance -->

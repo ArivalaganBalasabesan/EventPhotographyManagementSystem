@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-88: test(contract): verify booking cannot proceed without terms acceptance -->
+<!-- commit-89: docs: add database erd diagram link and entity relationships in readme -->

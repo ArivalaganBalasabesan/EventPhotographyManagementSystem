@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-89: docs: add database erd diagram link and entity relationships in readme -->
+<!-- commit-90: feat(discount): add promotional discount code verification -->

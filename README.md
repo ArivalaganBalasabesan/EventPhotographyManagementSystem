@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-90: feat(discount): add promotional discount code verification -->
+<!-- commit-91: feat(model): create PromoCode entity with expiry date and max usage count -->

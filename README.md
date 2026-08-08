@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-91: feat(model): create PromoCode entity with expiry date and max usage count -->
+<!-- commit-92: feat(service): apply discount percentage or fixed amount deduction -->

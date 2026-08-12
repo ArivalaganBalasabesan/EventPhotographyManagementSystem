@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-92: feat(service): apply discount percentage or fixed amount deduction -->
+<!-- commit-93: fix(promo): ensure expired promo codes return user-friendly validation error -->

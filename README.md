@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-93: fix(promo): ensure expired promo codes return user-friendly validation error -->
+<!-- commit-94: style(frontend): add promo code input with instant apply button in app.html -->

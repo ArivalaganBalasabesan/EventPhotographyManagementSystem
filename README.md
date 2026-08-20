@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-94: style(frontend): add promo code input with instant apply button in app.html -->
+<!-- commit-95: refactor(dao): add index on promo_code and booking_date columns -->

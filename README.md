@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-96: feat(audit): create AuditLog entity to track administrative changes -->
+<!-- commit-97: feat(aspect): add Spring AOP logging aspect around controller execution -->

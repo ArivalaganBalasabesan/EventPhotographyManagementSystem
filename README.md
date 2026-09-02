@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-97: feat(aspect): add Spring AOP logging aspect around controller execution -->
+<!-- commit-98: feat(analytics): add photographer performance metrics (shoots completed, ratings) -->

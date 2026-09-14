@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-101: fix(query): resolve n+1 query issue in photographer shoot fetch -->
+<!-- commit-102: feat(search): add full-text keyword search across shoot titles and locations -->

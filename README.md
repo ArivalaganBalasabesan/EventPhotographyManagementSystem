@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-103: refactor(service): use specifications builder for dynamic shoot search criteria -->
+<!-- commit-104: test(search): add integration tests for multi-criteria shoot filtering -->

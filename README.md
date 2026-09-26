@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-104: test(search): add integration tests for multi-criteria shoot filtering -->
+<!-- commit-105: perf(db): optimize connection pool parameters in application.properties -->

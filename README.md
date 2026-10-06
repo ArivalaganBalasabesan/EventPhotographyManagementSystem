@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-108: docs: annotate controller methods with OpenAPI summary tags -->
+<!-- commit-109: feat(health): configure spring boot actuator health and info endpoints -->

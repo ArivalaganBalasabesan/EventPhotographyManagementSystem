@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-110: fix(security): secure actuator endpoints behind admin role permission -->
+<!-- commit-111: feat(backup): add automated database backup script in scripts/backup.sql -->

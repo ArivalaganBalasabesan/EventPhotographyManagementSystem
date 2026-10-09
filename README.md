@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-111: feat(backup): add automated database backup script in scripts/backup.sql -->
+<!-- commit-112: docs: add deployment guide for cloud vm and docker containerization -->

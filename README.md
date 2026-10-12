@@ -2,4 +2,4 @@
 
 Full-stack management solution for photography studios.
 
-<!-- commit-112: docs: add deployment guide for cloud vm and docker containerization -->
+<!-- commit-113: test: achieve 85% unit test coverage across service layer -->

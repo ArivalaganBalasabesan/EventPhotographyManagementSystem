@@ -7,3 +7,5 @@ Full-stack management solution for photography studios.
 <!-- release-step-1: perf(jvm): tune garbage collection flags in startup script -->
 
 <!-- release-step-2: docs(setup): document local mysql credentials in setup guide -->
+
+<!-- release-step-3: feat(ci): add github actions workflow for automated maven test runner -->

@@ -5,3 +5,5 @@ Full-stack management solution for photography studios.
 <!-- commit-116: docs: complete final system documentation and user manual -->
 
 <!-- release-step-1: perf(jvm): tune garbage collection flags in startup script -->
+
+<!-- release-step-2: docs(setup): document local mysql credentials in setup guide -->

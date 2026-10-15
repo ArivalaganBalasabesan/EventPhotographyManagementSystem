@@ -15,3 +15,5 @@ Full-stack management solution for photography studios.
 <!-- release-step-5: style(readme): add build status and license badges to readme -->
 
 <!-- release-step-6: refactor(config): externalize active spring profile selection -->
+
+<!-- release-step-7: release: tag version 2.0.0-final production release -->
